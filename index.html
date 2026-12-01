@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PNEUCAP</title> 
+<title>PNEUCAP | 주머니에 들어가는 안전헬멧</title>
 <meta property="og:title" content="PNEUCAP — 주머니에 들어가는 안전헬멧">
 <meta property="og:description" content="에어챔버 접이식 헬멧 · 자체 낙하시험 최대 181.6G, HIC 693.7">
 <meta property="og:image" content="thumb.jpg">
@@ -192,52 +192,10 @@ td.us,th.us{background:color-mix(in srgb,var(--lime) 20%,transparent);font-weigh
 /* market */
 .mk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px}
 .figs3{display:grid;gap:10px}
-.figs3 div{background:var(--soft);border-radius:18px;padding:16px 18px}
+.figs3>div{background:var(--soft);border-radius:18px;padding:16px 18px}
 .figs3 .num{font-size:34px;color:var(--ink);line-height:1.1;font-weight:800}
 .figs3 span{font-size:14px;color:var(--mute)}
 /* IR library */
-.lib{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:16px;align-items:start}
-.viewer{background:#0a1016;border-radius:26px;overflow:hidden;color:#fff}
-.vhead{display:flex;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap}
-.vhead strong{font-size:16px;font-weight:500;flex:1 1 200px}
-.vbtns{display:flex;gap:8px;align-items:center}
-.ib{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2a;background:#ffffff0f;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
-.ib:hover{background:#ffffff22}
-.count{font-size:15px;color:#cfd2d6;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/9;display:grid;place-items:center}
-.slide img{width:100%;height:100%;object-fit:contain}
-.thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 16px;scrollbar-width:thin}
-.thumbs button{flex:none;width:96px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--dark2);cursor:pointer;opacity:.6}
-.thumbs button.on{border-color:var(--lime);opacity:1}
-.thumbs img{width:100%;height:100%;object-fit:cover}
-.viewer:fullscreen{display:flex;flex-direction:column;border-radius:0}
-.viewer:fullscreen .track{flex:1}.viewer:fullscreen .slide{aspect-ratio:auto;height:100%}
-.side{display:grid;gap:16px}
-.drop{border:2px dashed var(--line);border-radius:24px;padding:22px;text-align:center;background:var(--card);transition:border-color .2s,background .2s}
-.drop.over{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 10%,var(--card))}
-.drop .ico{width:46px;height:46px;border-radius:50%;background:var(--dark);display:grid;place-items:center;margin:0 auto 10px}
-.drop .ico svg{width:24px;height:24px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.drop b{color:var(--ink)}
-.drop p{font-size:14px;color:var(--mute);margin-top:6px}
-.field{display:grid;gap:6px;text-align:left;margin-top:14px}
-.field label{font-size:14px;font-weight:700;color:var(--ink)}
-.field input,.field select{font:16px Paperlogy,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
-.msg{font-size:14px;margin-top:10px;min-height:1.4em}.msg.err{color:var(--warn)}.msg.ok{color:var(--ok)}
-.prog{height:6px;border-radius:6px;background:var(--line);margin-top:10px;overflow:hidden;display:none}
-.prog i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
-.docs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.doc{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;border:1px solid transparent}
-.doc.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset}
-.doc button.open{all:unset;cursor:pointer;display:block}
-.doc button.open:focus-visible{outline:3px solid var(--lime);border-radius:8px}
-.doc b{display:block;font-size:15px;line-height:1.35;color:var(--ink);font-weight:700}
-.doc small{color:var(--mute);font-size:13px}
-.doc .acts{display:flex;gap:4px}
-.doc .acts a,.doc .acts button{font:13px Paperlogy,sans-serif;border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:0 10px;min-height:36px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
-.badge{display:inline-block;font-size:12px;font-weight:700;background:var(--lime);border-radius:6px;padding:1px 7px;margin-right:6px;color:var(--dark)}
-.empty{font-size:14px;color:var(--mute);padding:6px 2px}
 /* footer */
 footer{background:#000;color:#b3b8be;margin-top:clamp(56px,7vw,104px);font-size:14px}
 footer .shell{padding-top:48px;padding-bottom:40px}
@@ -248,7 +206,7 @@ footer .shell{padding-top:48px;padding-bottom:40px}
 .fbrand{font-size:24px;font-weight:800;color:#fff}.fbrand b{color:var(--lime)}
 .slog{color:#fff;font-weight:700;margin-top:8px;letter-spacing:.02em}
 .legal{border-top:1px solid #ffffff1f;margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
-@media(max-width:1060px){.ev{grid-template-columns:repeat(3,minmax(0,1fr))}.rd2,.lib,.mk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1060px){.ev{grid-template-columns:repeat(3,minmax(0,1fr))}.rd2,.mk{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.cards3{grid-template-columns:minmax(0,1fr)}.tc{aspect-ratio:auto;min-height:420px}.tgrid,.hicgrid{grid-template-columns:minmax(0,1fr)}.hero .in{grid-template-columns:minmax(0,1fr)}.chips{justify-self:start;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.chip{flex-direction:column;gap:2px}.chip span{text-align:left}.fcols{grid-template-columns:1fr 1fr}
  .scale,.tr-row{grid-template-columns:minmax(0,1fr)}.scale{display:none}.tr-row .pad{display:none}.tr-row .seg{grid-column:auto!important}}
 @media(max-width:700px){.nav{display:none}.top .pill{margin-left:auto}.g2,.rig,.prog-shot{grid-template-columns:minmax(0,1fr)}.ev{grid-template-columns:1fr 1fr}.ks{grid-template-columns:minmax(0,1fr)}.chips{grid-template-columns:minmax(0,1fr)}.chip{flex-direction:row}
@@ -261,7 +219,7 @@ footer .shell{padding-top:48px;padding-bottom:40px}
 <body>
 <header class="top"><div class="shell">
  <a class="logo" href="#top"><b>PNEU</b>CAP</a>
- <nav class="nav" aria-label="주 메뉴"><a href="#tech">기술</a><a href="#test">시험 결과</a><a href="#plan">로드맵</a><a href="#compare">비교</a><a href="#ir">IR 자료실</a></nav>
+ <nav class="nav" aria-label="주 메뉴"><a href="#tech">기술</a><a href="#test">시험 결과</a><a href="#plan">로드맵</a><a href="#compare">비교</a></nav>
  <a class="pill" href="#test">시험 결과 보기</a>
 </div></header>
 
@@ -451,20 +409,6 @@ footer .shell{padding-top:48px;padding-bottom:40px}
  <p class="src">출처: 도로교통공단 TAAS(2023), 행정안전부(2024), 서울시(2023·2025), 질병관리청 응급실손상환자심층조사(2023), 경기신문·뉴스1(2024) · 2024(추정) = 1,915 ÷ (1−0.142) ≈ 2,232</p>
 </section>
 
-<section class="sec" id="ir">
- <div class="sh"><h2>IR 자료실</h2><p>최신 IR 자료를 넘겨 보거나 PDF로 내려받으세요.</p></div>
- <div class="lib">
-  <div class="viewer" id="viewer">
-   <div class="vhead"><strong id="vtitle">PNEUCAP IR · 2026.11.24</strong>
-    <div class="vbtns"><button class="ib" id="prev" aria-label="이전 슬라이드">‹</button><span class="count" id="count">1 / 21</span><button class="ib" id="next" aria-label="다음 슬라이드">›</button><button class="ib" id="fs" aria-label="전체 화면">⛶</button></div></div>
-   <div class="track" id="track" tabindex="0" aria-label="슬라이드"></div>
-   <div class="thumbs" id="thumbs"></div>
-  </div>
-  <div class="side">
-   <div><h3 style="font-size:16px;margin-bottom:10px">자료 목록</h3><ul class="docs" id="docs"></ul><p class="empty" id="dstate"></p></div>
-  </div>
- </div>
-</section>
 </main>
 
 <footer><div class="shell">
@@ -472,7 +416,7 @@ footer .shell{padding-top:48px;padding-bottom:40px}
   <div><div class="fbrand"><b>PNEU</b>CAP</div><div class="slog">FOLD IT. CARRY IT. RIDE SAFE.</div><p style="margin-top:6px">헬멧은 주머니에, 안전은 일상으로</p></div>
   <div><h4>기술</h4><a href="#tech">에어챔버 구조</a><a href="#tech">접힘 사양</a><a href="#test">낙하시험 결과</a></div>
   <div><h4>계획</h4><a href="#plan">TRL 로드맵</a><a href="#plan">KC 인증 일정</a><a href="#compare">경쟁 제품 비교</a></div>
-  <div><h4>자료</h4><a href="#ir">IR 자료실</a><a href="#why">시장 배경</a></div>
+  <div><h4>배경</h4><a href="#why">시장 배경</a></div>
  </div>
  <div class="legal"><span>강원대학교 기계융합공학부 · PNEUCAP 창업팀 · 접힘 사양과 가격은 설계 목표치입니다.</span><span>Copyright © 2026 PNEUCAP. All rights reserved.</span></div>
 </div></footer>
@@ -484,27 +428,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const bars=document.querySelectorAll('.bar i');
 const mo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';mo.unobserve(e.target)}}),{threshold:.4});
 bars.forEach(b=>mo.observe(b));
-
-/* slide viewer */
-const msg=$('#msg'),prog=$('#prog'),docsEl=$('#docs'),dstate=$('#dstate');
-const track=$('#track'),thumbs=$('#thumbs'),count=$('#count'),vtitle=$('#vtitle');
-const IR={id:'ir-20261124',title:'PNEUCAP IR · 2026.11.24',assetId:'9758fbc7cc4cd20e8bee38f0bac443fc',size:3676099,slides:Array.from({length:21},(_,i)=>'s-'+String(i+1).padStart(2,'0')+'.jpg')};
-let cur=0,total=0,activeId=IR.id;
-function show(deck){
- activeId=deck.id;vtitle.textContent=deck.title;total=deck.slides.length;cur=0;
- track.innerHTML=deck.slides.map((s,i)=>`<div class="slide"><img src="${esc(s)}" alt="슬라이드 ${i+1}" ${i>1?'loading="lazy"':''}></div>`).join('');
- thumbs.innerHTML=deck.slides.map((s,i)=>`<button data-i="${i}" aria-label="${i+1}번 슬라이드로"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join('');
- track.scrollLeft=0;mark();markDocs();
-}
-function go(i){i=Math.max(0,Math.min(total-1,i));track.children[i]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
-function mark(){count.textContent=(cur+1)+' / '+total;thumbs.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===cur);if(i===cur)b.scrollIntoView({block:'nearest',inline:'nearest'})})}
-let st;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;mark()}},60)});
-$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
-thumbs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
-$('#viewer').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}});
-$('#fs').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('#viewer').requestFullscreen()}catch(e){}};
-document.addEventListener('fullscreenchange',()=>setTimeout(()=>go(cur),50));
-show(IR);
 
 /* ---------- charts ---------- */
 const cs=getComputedStyle(document.documentElement);
@@ -561,59 +484,6 @@ const col=v=>cs.getPropertyValue(v).trim();
  const ro2=new ResizeObserver(draw);ro2.observe(svg);update();
 }
 
-/* pdf rendering (pdf.js loaded on demand) */
-let pdfReady;
-function loadPdf(){
- if(pdfReady)return pdfReady;
- const add=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
- const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
- pdfReady=add(B+'pdf.min.js').then(()=>add(B+'pdf.worker.min.js')).then(()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=B+'pdf.worker.min.js';return window.pdfjsLib});
- return pdfReady;
-}
-const cache=new Map();
-async function renderPdf(src,onp){
- if(cache.has(src))return cache.get(src);
- const lib=await loadPdf();
- const data=src instanceof ArrayBuffer?{data:src}:{url:src};
- const pdf=await lib.getDocument(data).promise;const out=[];
- for(let p=1;p<=pdf.numPages;p++){
-  const pg=await pdf.getPage(p);const v0=pg.getViewport({scale:1});const v=pg.getViewport({scale:Math.min(2,1400/v0.width)});
-  const c=document.createElement('canvas');c.width=v.width;c.height=v.height;
-  await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
-  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));out.push(URL.createObjectURL(b));onp&&onp(p,pdf.numPages);
- }
- if(typeof src==='string')cache.set(src,out);return out;
-}
-
-/* library: uploads + shared list */
-const say=(t,k)=>{msg.textContent=t;msg.className='msg'+(k?' '+k:'')};
-const setProg=v=>{prog.style.display=v==null?'none':'block';prog.firstElementChild.style.width=(v||0)+'%'};
-let db=null,assets=null,canEdit=false,rows=[];
-function fmt(n){return n>1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round(n/1024))+'KB'}
-function renderDocs(){
- const all=[{id:IR.id,title:IR.title,cat:'IR',pages:21,builtin:true,assetId:IR.assetId,size:IR.size},...rows];
- docsEl.innerHTML=all.map(d=>{
-  const date=d.createdAt?new Date(d.createdAt).toLocaleDateString('ko-KR'):'기본 자료';
-  const meta=[date,d.pages?d.pages+'쪽':'',d.size?fmt(d.size):''].filter(Boolean).join(' · ');
-  const open=d.assetId?`<a href="PNEUCAP_IR_20261124.pdf" download>PDF</a>`:'';
-  const del=!d.builtin&&canEdit?`<button data-del="${esc(d.id)}" aria-label="${esc(d.title)} 삭제">삭제</button>`:'';
-  return `<li class="doc${d.id===activeId?' on':''}" data-id="${esc(d.id)}"><button class="open" data-open="${esc(d.id)}"><b><span class="badge">${esc(d.cat||'기타')}</span>${esc(d.title)}</b><small>${esc(meta)}</small></button><div class="acts">${open}${del}</div></li>`}).join('');
-}
-function markDocs(){docsEl.querySelectorAll('.doc').forEach(li=>li.classList.toggle('on',li.dataset.id===activeId))}
-docsEl.addEventListener('click',async e=>{
- const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
- if(o){const id=o.dataset.open;if(id===IR.id){show(IR);return}
-  const r=rows.find(x=>x.id===id);if(!r)return;
-  say('자료를 여는 중…');setProg(0);
-  try{const sl=await renderPdf('/_blob/'+r.assetId,(p,n)=>setProg(p/n*100));show({id:r.id,title:r.title,slides:sl});say('');setProg(null);$('#viewer').scrollIntoView({behavior:'smooth',block:'start'})}
-  catch(err){setProg(null);say('이 자료를 열지 못했습니다. 원본 링크로 열어 보세요.','err')}}
- if(d){const r=rows.find(x=>x.id===d.dataset.del);if(!r)return;
-  if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='정말 삭제';setTimeout(()=>{d.dataset.sure='';d.textContent='삭제'},4000);return}
-  try{await db.collection('docs').doc(r.id).delete();if(assets&&r.assetId){try{await assets.delete(r.assetId)}catch(_){}}if(activeId===r.id)show(IR);say('삭제했습니다.','ok')}catch(err){say('삭제하지 못했습니다.','err')}}
-});
-renderDocs();dstate.textContent='공유 목록을 불러오는 중…';
-
-dstate.textContent='';
 
 }
 </script>
