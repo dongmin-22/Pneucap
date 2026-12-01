@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PNEUCAP 연구실</title>
+<meta property="og:title" content="PNEUCAP — 주머니에 들어가는 안전헬멧">
+<meta property="og:description" content="에어챔버 접이식 헬멧 · 자체 낙하시험 최대 181.6G, HIC 693.7">
+<meta property="og:image" content="thumb.jpg">
+<style>
+@font-face{font-family:Paperlogy;src:url(fonts/paperlogy-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(fonts/paperlogy-500.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(fonts/paperlogy-700.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(fonts/paperlogy-800.woff) format("woff");font-weight:800;font-display:swap}
+/* VOICE: VENTETE식 절제된 제품 브랜드 톤 — 짧은 주장 하나, 그 아래 근거 데이터.
+   IDEA: 회색 바닥 위에 떠 있는 둥근 카드들 = 공기로 부푼 챔버. 카드를 누르면(+) 근거가 펼쳐진다.
+   PICTURE: 사진 대신 데이터 — 공기 이동 단면, 접힘 애니메이션, 충격 펄스·HIC 그래프, 로드맵 트랙.
+   COLOUR and TYPE: IR 테마 — 바닥 #E8E8E8, 카드 흰색, 다크 카드 #0F1720, 포인트 라임 #D7F23A, 한계선 #F05656. 페이퍼로지(제목 500, 수치 700~800).
+   LAYOUT: 상단바 → 히어로 패널 → 기술 카드 3장 → 시험 결과 패널 → 근거 카드 줄 → 로드맵 → 비교 → 시장 → IR 자료실 → 검정 푸터. */
+:root{color-scheme:light dark;
+--floor:light-dark(#e8e8e8,#07090c);--card:light-dark(#ffffff,#121a22);--ink:light-dark(#0f1720,#f2f2f2);--text:light-dark(#333333,#d4d6d9);--mute:light-dark(#6b7178,#959aa0);
+--soft:light-dark(#f2f2f2,#19222c);--line:light-dark(#e3e3e3,#26303a);--dark:#0f1720;--dark2:#1a232d;--lime:#d7f23a;--warn:#f05656;--air:#0f9ed5;--ok:light-dark(#6e8000,#d7f23a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--floor);color:var(--text);font:16px/1.65 Paperlogy,"Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.22;color:var(--ink);letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,38px)}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.num{font-weight:700;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.shell{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.2vw,28px)}
+.sec{margin-top:clamp(56px,7vw,104px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;margin-bottom:22px;padding:0 4px}
+.sh p{color:var(--mute);max-width:56ch}
+.panel{background:var(--card);border-radius:28px;padding:clamp(20px,3vw,40px)}
+.panel.dk{background:var(--dark);color:#d9dcdf}
+.panel.dk h2,.panel.dk h3{color:#fff}
+.mute{color:var(--mute)}
+.src{font-size:13px;color:var(--mute);margin-top:16px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--lime);color:var(--dark);font:700 15px Paperlogy,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.pill.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--floor) 88%,transparent);backdrop-filter:blur(10px)}
+.top .shell{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font-weight:800;font-size:22px;letter-spacing:.01em;text-decoration:none;color:var(--ink);flex:none}
+.logo b{color:var(--ok);font-weight:800}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--text)}
+.nav a:hover{background:var(--card)}
+.top .pill{min-height:40px;padding:0 18px;font-size:14px}
+/* hero */
+.hero{position:relative;border-radius:32px;overflow:hidden;background:var(--dark);color:#fff;min-height:min(78vh,720px);display:flex;align-items:flex-end;isolation:isolate}
+.hero .bg{position:absolute;inset:-4%;background:url(img/hero-bg.jpg) center/cover;opacity:.7;animation:drift 24s ease-in-out infinite alternate;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0f172000 25%,#0f1720e6 92%);z-index:-1}
+@keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.hero .in{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;padding:clamp(22px,4vw,56px)}
+.hero .tag{font-size:15px;color:var(--lime);font-weight:700}
+.hero h1{color:#fff;font-size:clamp(34px,5.4vw,68px);line-height:1.08;margin-top:10px}
+.hero p{color:#c9ccd0;margin-top:16px;max-width:46ch;font-size:17px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chips{display:grid;gap:10px;justify-self:end;width:min(100%,340px)}
+.chip{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:#ffffff14;backdrop-filter:blur(8px);border:1px solid #ffffff22;border-radius:18px;padding:14px 18px}
+.chip .num{font-size:26px;color:#fff}
+.chip span{font-size:13px;color:#c9ccd0;text-align:right}
+/* tech cards */
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tc{position:relative;border-radius:26px;overflow:hidden;background:var(--dark);color:#fff;aspect-ratio:4/5;min-height:380px;display:flex;flex-direction:column}
+.tc h3{position:relative;z-index:2;padding:24px 24px 0;font-size:clamp(20px,2vw,24px);font-weight:500;color:#fff;line-height:1.3}
+.tc h3 small{display:block;font-size:15px;color:#b3b8be;margin-top:6px}
+.tc .art{position:absolute;inset:0;display:grid;place-items:center;padding:90px 18px 70px}
+.tc .art svg{width:100%;height:100%;overflow:visible}
+.tc .art text{font-family:Paperlogy,sans-serif;fill:#b3b8be;font-size:13px}
+.plus{position:absolute;left:18px;bottom:18px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--dark);font:500 26px/1 Paperlogy,sans-serif;cursor:pointer;display:grid;place-items:center;transition:transform .3s}
+.tc.open .plus{transform:rotate(45deg);background:var(--lime)}
+.more{position:absolute;inset:0;z-index:3;background:#0f1720f2;padding:84px 24px 80px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;overflow:auto}
+.tc.open .more{opacity:1;visibility:visible}
+.more p{color:#d9dcdf;font-size:16px}
+.more p+p{margin-top:12px}
+.more ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.more li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff1f;padding-top:8px;font-size:15px}
+.more li b{color:var(--lime);font-weight:700}
+/* chamber anim */
+.ch{fill:#d7f23a2e;stroke:#d7f23a;stroke-width:2.5;transform-box:fill-box}
+.ch.mid{transform-origin:50% 100%;animation:squash 3.2s ease-in-out infinite}
+.ch.side{transform-origin:50% 100%;animation:swell 3.2s ease-in-out infinite}
+.arrow{animation:hit 3.2s ease-in-out infinite}
+.air{fill:var(--air);animation:flowR 3.2s ease-in-out infinite}.air.l{animation-name:flowL}
+@keyframes hit{0%,15%{transform:translateY(-22px);opacity:0}30%{opacity:1}42%,60%{transform:translateY(0);opacity:1}80%,100%{transform:translateY(-22px);opacity:0}}
+@keyframes squash{0%,38%{transform:scaleY(1)}50%,62%{transform:scaleY(.6)}85%,100%{transform:scaleY(1)}}
+@keyframes swell{0%,40%{transform:scale(1)}55%,65%{transform:scale(1.04,1.16)}88%,100%{transform:scale(1)}}
+@keyframes flowR{0%,40%{transform:translateX(0);opacity:0}45%{opacity:1}62%{transform:translateX(78px);opacity:1}75%,100%{transform:translateX(78px);opacity:0}}
+@keyframes flowL{0%,40%{transform:translateX(0);opacity:0}45%{opacity:1}62%{transform:translateX(-78px);opacity:1}75%,100%{transform:translateX(-78px);opacity:0}}
+/* fold anim */
+.fold rect{transform-box:fill-box;transform-origin:50% 100%;animation:flat 4s ease-in-out infinite}
+.fold rect:nth-child(2){animation-delay:.08s}.fold rect:nth-child(3){animation-delay:.16s}
+@keyframes flat{0%,20%{transform:scaleY(1)}45%,75%{transform:scaleY(.18)}100%{transform:scaleY(1)}}
+.dim{animation:dimfade 4s ease-in-out infinite}
+@keyframes dimfade{0%,30%{opacity:0}45%,75%{opacity:1}90%,100%{opacity:0}}
+/* test panel */
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:28px}
+.pass{display:inline-flex;gap:8px;align-items:center;background:var(--lime);color:var(--dark);font-weight:800;padding:6px 16px;border-radius:999px;font-size:15px}
+.meter{margin-top:22px}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.meter .row .num{font-size:clamp(40px,5vw,60px);line-height:1;color:var(--lime);font-weight:800}
+.meter .row span{color:#b3b8be;font-size:15px}
+.bar{position:relative;height:14px;border-radius:999px;background:#ffffff1a;margin-top:12px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--lime);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar b{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--warn);right:0;border-radius:2px}
+.bar-l{display:flex;justify-content:space-between;font-size:13px;color:#8c9197;margin-top:8px}
+.ks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.ks div{background:var(--dark2);border-radius:16px;padding:14px}
+.ks b{display:block;color:#fff;font-size:15px;font-weight:700}
+.ks span{font-size:14px;color:#b3b8be}
+.rig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.rig img{border-radius:20px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.parts{list-style:none;margin:0;padding:0;counter-reset:p}
+.parts li{counter-increment:p;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff14;font-size:15px;color:#fff}
+.parts li::before{content:counter(p);width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--dark);font-weight:800;font-size:13px;display:grid;place-items:center}
+.parts small{display:block;color:#959aa0;font-size:13px}
+.hicbox{background:var(--dark2);border-radius:24px;padding:clamp(16px,2.4vw,28px);margin-top:28px}
+.hicgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin-top:14px;align-items:center}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:Paperlogy,sans-serif;font-size:13px}
+.hicread{background:#0a1016;border-radius:20px;padding:16px 18px}
+.hicread span{font-size:14px;color:#b3b8be}
+.hicread .num{font-size:clamp(44px,6vw,64px);line-height:1;color:var(--lime);font-weight:800}
+.vd{display:inline-block;margin-top:8px;font-size:14px;padding:3px 10px;border-radius:999px;background:var(--lime);color:var(--dark);font-weight:700}
+.vd.bad{background:var(--warn);color:#fff}
+.ctl{margin-top:16px}.ctl label{display:flex;justify-content:space-between;font-size:14px;color:#cfd2d6}
+.ctl output{color:#fff;font-size:17px}
+input[type=range]{width:100%;accent-color:var(--lime);height:44px;margin:0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.presets button{font:500 14px Paperlogy,sans-serif;color:#f2f2f2;background:#ffffff10;border:1px solid #ffffff2a;border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.presets button.on{background:var(--lime);color:var(--dark);border-color:var(--lime)}
+.prog-shot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.prog-shot figure{margin:0;background:var(--dark2);border-radius:20px;overflow:hidden}
+.prog-shot img{width:100%;height:220px;object-fit:cover}
+.prog-shot figcaption{padding:10px 14px;font-size:14px;color:#cfd2d6}
+/* evidence row */
+.ev{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.evc{background:var(--soft);border-radius:22px;padding:20px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+:root:not([data-theme=dark]) .evc{background:#f2f2f2}
+.evc q{font-size:17px;color:var(--ink);quotes:"“" "”"}
+.evc b{font-weight:800;font-size:20px;color:var(--ink);letter-spacing:-.01em}
+.evc small{display:block;font-size:13px;color:var(--mute)}
+/* roadmap */
+.trl{position:relative;margin-top:8px}
+.scale{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-bottom:10px}
+.scale span{text-align:center;font-size:13px;color:var(--mute);padding:4px 0;border-radius:8px;background:var(--soft)}
+.scale span.now{background:var(--lime);color:var(--dark);font-weight:800}
+.track-r{display:grid;gap:8px}
+.tr-row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;align-items:center}
+.tr-row .seg{border-radius:14px;padding:12px 14px;background:var(--soft);font-size:14px;line-height:1.4}
+.tr-row .seg b{display:block;font-size:15px;color:var(--ink);font-weight:700}
+.tr-row .seg.cur{background:var(--dark);color:#d9dcdf}.tr-row .seg.cur b{color:var(--lime)}
+.tr-row .seg em{font-style:normal;font-size:12px;color:var(--mute)}
+.tr-row .seg.cur em{color:#b3b8be}
+.rd2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.road{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0}
+.road li{display:grid;grid-template-columns:104px 22px 1fr;gap:12px;align-items:start;position:relative;padding-bottom:16px}
+.road li .num{font-size:15px;color:var(--ink);padding-top:1px}
+.road li i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:var(--card);margin-top:4px;position:relative;z-index:1}
+.road li:not(:last-child)::after{content:"";position:absolute;left:123px;top:20px;bottom:-2px;width:2px;background:var(--line)}
+.road li.kc i{background:var(--lime);border-color:var(--lime)}
+.road li.kc p{font-weight:700;color:var(--ink)}
+.road li.done i{background:var(--ink)}
+.next{display:grid;gap:10px;margin-top:16px}
+.next div{background:var(--soft);border-radius:16px;padding:14px 16px}
+.next b{display:block;color:var(--ink);font-weight:700}
+.next span{font-size:14px;color:var(--mute)}
+.next .d{float:right;font-weight:700;font-size:13px;color:var(--ok)}
+/* compare */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chead{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.chead h3{font-size:17px}.chead span{font-size:13px;color:var(--mute)}
+.hbars{display:grid;gap:10px;margin-top:14px}
+.hb{display:grid;grid-template-columns:minmax(90px,9em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.hb .tr{position:relative;height:30px;background:var(--soft);border-radius:8px}
+.hb i{position:absolute;top:0;bottom:0;border-radius:8px;background:color-mix(in srgb,var(--ink) 55%,var(--card))}
+.hb.us i{background:var(--lime)}.hb.us .nm{font-weight:700;color:var(--ink)}
+.hb em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;padding:0 8px;color:var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
+th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:14px;color:var(--mute);font-weight:500}
+td.us,th.us{background:color-mix(in srgb,var(--lime) 20%,transparent);font-weight:700;color:var(--ink)}
+/* market */
+.mk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px}
+.figs3{display:grid;gap:10px}
+.figs3 div{background:var(--soft);border-radius:18px;padding:16px 18px}
+.figs3 .num{font-size:34px;color:var(--ink);line-height:1.1;font-weight:800}
+.figs3 span{font-size:14px;color:var(--mute)}
+/* IR library */
+.lib{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.viewer{background:#0a1016;border-radius:26px;overflow:hidden;color:#fff}
+.vhead{display:flex;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap}
+.vhead strong{font-size:16px;font-weight:500;flex:1 1 200px}
+.vbtns{display:flex;gap:8px;align-items:center}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2a;background:#ffffff0f;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.ib:hover{background:#ffffff22}
+.count{font-size:15px;color:#cfd2d6;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/9;display:grid;place-items:center}
+.slide img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 16px;scrollbar-width:thin}
+.thumbs button{flex:none;width:96px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--dark2);cursor:pointer;opacity:.6}
+.thumbs button.on{border-color:var(--lime);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.viewer:fullscreen{display:flex;flex-direction:column;border-radius:0}
+.viewer:fullscreen .track{flex:1}.viewer:fullscreen .slide{aspect-ratio:auto;height:100%}
+.side{display:grid;gap:16px}
+.drop{border:2px dashed var(--line);border-radius:24px;padding:22px;text-align:center;background:var(--card);transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 10%,var(--card))}
+.drop .ico{width:46px;height:46px;border-radius:50%;background:var(--dark);display:grid;place-items:center;margin:0 auto 10px}
+.drop .ico svg{width:24px;height:24px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drop b{color:var(--ink)}
+.drop p{font-size:14px;color:var(--mute);margin-top:6px}
+.field{display:grid;gap:6px;text-align:left;margin-top:14px}
+.field label{font-size:14px;font-weight:700;color:var(--ink)}
+.field input,.field select{font:16px Paperlogy,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.msg{font-size:14px;margin-top:10px;min-height:1.4em}.msg.err{color:var(--warn)}.msg.ok{color:var(--ok)}
+.prog{height:6px;border-radius:6px;background:var(--line);margin-top:10px;overflow:hidden;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.docs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.doc{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;border:1px solid transparent}
+.doc.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset}
+.doc button.open{all:unset;cursor:pointer;display:block}
+.doc button.open:focus-visible{outline:3px solid var(--lime);border-radius:8px}
+.doc b{display:block;font-size:15px;line-height:1.35;color:var(--ink);font-weight:700}
+.doc small{color:var(--mute);font-size:13px}
+.doc .acts{display:flex;gap:4px}
+.doc .acts a,.doc .acts button{font:13px Paperlogy,sans-serif;border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:0 10px;min-height:36px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.badge{display:inline-block;font-size:12px;font-weight:700;background:var(--lime);border-radius:6px;padding:1px 7px;margin-right:6px;color:var(--dark)}
+.empty{font-size:14px;color:var(--mute);padding:6px 2px}
+/* footer */
+footer{background:#000;color:#b3b8be;margin-top:clamp(56px,7vw,104px);font-size:14px}
+footer .shell{padding-top:48px;padding-bottom:40px}
+.fcols{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px}
+.fcols h4{margin:0 0 12px;font-size:12px;font-weight:700;color:#fff;letter-spacing:.08em}
+.fcols a{display:block;text-decoration:none;padding:4px 0;color:#b3b8be}
+.fcols a:hover{color:#fff}
+.fbrand{font-size:24px;font-weight:800;color:#fff}.fbrand b{color:var(--lime)}
+.slog{color:#fff;font-weight:700;margin-top:8px;letter-spacing:.02em}
+.legal{border-top:1px solid #ffffff1f;margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+@media(max-width:1060px){.ev{grid-template-columns:repeat(3,minmax(0,1fr))}.rd2,.lib,.mk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cards3{grid-template-columns:minmax(0,1fr)}.tc{aspect-ratio:auto;min-height:420px}.tgrid,.hicgrid{grid-template-columns:minmax(0,1fr)}.hero .in{grid-template-columns:minmax(0,1fr)}.chips{justify-self:start;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.chip{flex-direction:column;gap:2px}.chip span{text-align:left}.fcols{grid-template-columns:1fr 1fr}
+ .scale,.tr-row{grid-template-columns:minmax(0,1fr)}.scale{display:none}.tr-row .pad{display:none}.tr-row .seg{grid-column:auto!important}}
+@media(max-width:700px){.nav{display:none}.top .pill{margin-left:auto}.g2,.rig,.prog-shot{grid-template-columns:minmax(0,1fr)}.ev{grid-template-columns:1fr 1fr}.ks{grid-template-columns:minmax(0,1fr)}.chips{grid-template-columns:minmax(0,1fr)}.chip{flex-direction:row}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}
+ .road li{grid-template-columns:86px 22px 1fr}.road li:not(:last-child)::after{left:105px}}
+@media(max-width:480px){.ev{grid-template-columns:minmax(0,1fr)}.evc{min-height:0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="shell">
+ <a class="logo" href="#top"><b>PNEU</b>CAP</a>
+ <nav class="nav" aria-label="주 메뉴"><a href="#tech">기술</a><a href="#test">시험 결과</a><a href="#plan">로드맵</a><a href="#compare">비교</a><a href="#ir">IR 자료실</a></nav>
+ <a class="pill" href="#test">시험 결과 보기</a>
+</div></header>
+
+<main class="shell" id="top">
+<section class="hero" aria-label="소개">
+ <div class="bg" aria-hidden="true"></div>
+ <div class="in">
+  <div>
+   <div class="tag">에어챔버 접이식 헬멧 · 시제품 검증 단계</div>
+   <h1>주머니에 들어가는<br>안전헬멧</h1>
+   <p>공기가 옆 챔버로 이동하며 충격을 나누고, 공기를 빼면 접어서 들고 다닙니다. 설계·해석부터 제작, 낙하시험까지 연구실이 직접 합니다.</p>
+   <div class="cta"><a class="pill" href="#test">시험 결과 보기</a><a class="pill ghost" href="#plan">앞으로의 계획</a></div>
+  </div>
+  <div class="chips">
+   <div class="chip"><span class="num">181.6G</span><span>최대 가속도<br>KS 기준 250G 이하</span></div>
+   <div class="chip"><span class="num">HIC 693.7</span><span>머리 손상 지수<br>설계 기준 1,000 이하</span></div>
+   <div class="chip"><span class="num">≤ 3cm</span><span>접었을 때 두께<br>설계 목표</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="tech">
+ <div class="sh"><h2>PNEUCAP 기술 알아보기</h2><p>카드의 + 를 누르면 근거가 펼쳐집니다.</p></div>
+ <div class="cards3">
+  <article class="tc">
+   <h3>181.6G<small>자체 낙하시험 최대 가속도 · KS 기준 250G 이내</small></h3>
+   <div class="art" aria-hidden="true"><svg viewBox="0 0 300 220">
+    <line x1="10" y1="200" x2="290" y2="200" stroke="#ffffff33"/>
+    <line x1="10" y1="40" x2="290" y2="40" stroke="#f05656" stroke-width="2" stroke-dasharray="6 5"/><text x="290" y="30" text-anchor="end" fill="#f58a8a">KS 한계 250G</text>
+    <path d="M40 200 C 90 200, 110 84, 150 84 S 210 200, 260 200" fill="#d7f23a26" stroke="#d7f23a" stroke-width="3"/>
+    <circle cx="150" cy="84" r="6" fill="#d7f23a"/><text x="162" y="80" fill="#fff" font-weight="700">181.6G</text>
+    <text x="150" y="218" text-anchor="middle">충격 순간 머리 가속도 (모델)</text>
+   </svg></div>
+   <div class="more" id="m1"><p>규격 도면대로 직접 만든 낙하시험기에서 IEPE 가속도계와 오실로스코프로 충격 파형을 기록하고, 자체 판정 프로그램으로 바로 판정합니다.</p>
+    <ul><li>최대 가속도 <b>181.6G</b></li><li>KS G 7004 기준 <b>250G 이하</b></li><li>HIC <b>693.7</b></li><li>설계 기준 HIC <b>1,000 이하</b></li></ul></div>
+   <button class="plus" aria-expanded="false" aria-controls="m1" aria-label="낙하시험 근거 펼치기">+</button>
+  </article>
+  <article class="tc">
+   <h3>공기가 옆 챔버로<small>다중 에어챔버 · 밸브 유로 구조</small></h3>
+   <div class="art" aria-hidden="true"><svg viewBox="0 0 300 220">
+    <g class="arrow"><line x1="150" y1="20" x2="150" y2="70" stroke="#f05656" stroke-width="8"/><path d="M138 66 L150 84 L162 66z" fill="#f05656"/></g>
+    <rect class="ch side" x="12" y="100" width="84" height="56" rx="28"/><rect class="ch mid" x="108" y="100" width="84" height="56" rx="28"/><rect class="ch side" x="204" y="100" width="84" height="56" rx="28"/>
+    <rect x="92" y="121" width="20" height="14" rx="4" fill="#fff"/><rect x="188" y="121" width="20" height="14" rx="4" fill="#fff"/>
+    <circle class="air" cx="138" cy="128" r="6"/><circle class="air l" cx="162" cy="128" r="6"/>
+    <text x="102" y="178" text-anchor="middle">밸브</text><text x="198" y="178" text-anchor="middle">밸브</text>
+    <path d="M12 212 Q150 168 288 212" fill="none" stroke="#ffffff55" stroke-width="2" stroke-dasharray="5 5"/>
+   </svg></div>
+   <div class="more" id="m2"><p>일반 헬멧의 EPS(스티로폼)는 한 번 눌리면 복원되지 않습니다. PNEUCAP은 충격 받은 챔버의 공기를 밸브로 옆 챔버에 보내 충격을 나눕니다.</p><p>유체-구조 연성(CEL) 해석으로 챔버 배열·유로 단면·초기 압력을 비교해 HIC 1,000 이하 설계 영역을 찾았습니다.</p>
+    <ul><li>특허 출원 <b>2건</b></li><li>출원인 <b>강원대 산학협력단</b></li><li>Fail-safe 분할·압력 인디케이터 <b>'26.12 추가 출원 목표</b></li></ul></div>
+   <button class="plus" aria-expanded="false" aria-controls="m2" aria-label="챔버 구조 근거 펼치기">+</button>
+  </article>
+  <article class="tc">
+   <h3>접으면 3cm<small>공기를 빼고 접어 주머니에 (설계 목표)</small></h3>
+   <div class="art" aria-hidden="true"><svg viewBox="0 0 300 220">
+    <g class="fold"><rect x="40" y="70" width="220" height="38" rx="19" fill="#d7f23a2e" stroke="#d7f23a" stroke-width="2.5"/><rect x="40" y="114" width="220" height="38" rx="19" fill="#d7f23a2e" stroke="#d7f23a" stroke-width="2.5"/><rect x="40" y="158" width="220" height="38" rx="19" fill="#d7f23a2e" stroke="#d7f23a" stroke-width="2.5"/></g>
+    <g class="dim"><line x1="275" y1="150" x2="275" y2="198" stroke="#fff" stroke-width="2"/><line x1="268" y1="150" x2="282" y2="150" stroke="#fff" stroke-width="2"/><line x1="268" y1="198" x2="282" y2="198" stroke="#fff" stroke-width="2"/><text x="268" y="140" text-anchor="end" fill="#fff" font-weight="700">≤ 3cm</text></g>
+    <text x="150" y="218" text-anchor="middle">공기 주입 ↔ 배출</text>
+   </svg></div>
+   <div class="more" id="m3"><p>에어챔버를 모자에 결합해 쓰고, 공기를 빼면 접어서 휴대합니다. 내피를 교체하는 개인 소유형이라 공유 헬멧의 위생 문제가 없습니다.</p><p>접고 펴거나 가벼운 충격엔 공기를 다시 넣어 쓰고, 사고 충격 뒤에는 교체합니다.</p>
+    <ul><li>접힌 두께 <b>3cm 이하</b></li><li>접힌 크기 <b>15cm</b></li><li>무게 <b>300g 이하</b></li><li>전개 시간 <b>5초 이내</b></li></ul><p class="mute" style="font-size:13px;margin-top:10px;color:#959aa0">모두 설계 목표치입니다.</p></div>
+   <button class="plus" aria-expanded="false" aria-controls="m3" aria-label="접힘 사양 펼치기">+</button>
+  </article>
+ </div>
+</section>
+
+<section class="sec" id="test">
+ <div class="panel dk">
+  <span class="pass">PASS · 자체 낙하시험</span>
+  <h2 style="margin-top:14px">자체 낙하시험 최대 가속도 181.6G,<br>KS 기준 250G 이내</h2>
+  <p style="margin-top:12px;max-width:62ch;color:#b3b8be">외부 의뢰 없이 반복 시험할 수 있도록 낙하시험기와 판정 프로그램을 직접 만들었습니다. 기준은 KS G 7004(자전거용 안전모)입니다.</p>
+  <div class="tgrid">
+   <div>
+    <div class="meter"><div class="row"><span class="num">181.6G</span><span>최대 가속도</span></div><div class="bar"><i data-w="72.6"></i><b></b></div><div class="bar-l"><span>0G</span><span>KS 기준 250G</span></div></div>
+    <div class="meter" style="margin-top:28px"><div class="row"><span class="num">693.7</span><span>HIC (머리 손상 지수)</span></div><div class="bar"><i data-w="69.4"></i><b></b></div><div class="bar-l"><span>0</span><span>설계 기준 1,000</span></div></div>
+    <p style="margin-top:20px;font-size:15px;color:#b3b8be">HIC는 충돌 때 머리 가속도와 그 지속 시간으로 계산하는 머리 손상 지수입니다. 낮을수록 안전합니다.</p>
+    <div class="ks"><div><b>충격흡수성</b><span>1.6m 낙하 · 250G 이하</span></div><div><b>외관 검사</b><span>라이너 분리 · 쉘 균열</span></div><div><b>시야 확보성</b><span>좌우 각 105°</span></div></div>
+   </div>
+   <div class="rig">
+    <img src="img/t-tower.jpg" alt="자체 제작 낙하시험기" loading="lazy">
+    <ol class="parts"><li><div>프레임<small>시험기 전체 구조 지지</small></div></li><li><div>윈치<small>낙하부 승강</small></div></li><li><div>가이드 샤프트<small>일정한 낙하 경로 유도</small></div></li><li><div>계측 시스템<small>오실로스코프 · IEPE</small></div></li><li><div>캐리지<small>헤드폼 지지 및 낙하</small></div></li><li><div>헤드폼<small>헬멧 · 가속도 센서 장착</small></div></li><li><div>앤빌<small>낙하 목표 지점</small></div></li></ol>
+   </div>
+  </div>
+  <div class="hicbox">
+   <div class="chead"><h3>충격 펄스로 보는 HIC — 최대 가속도와 지속 시간이 함께 결정합니다</h3></div>
+   <div class="hicgrid">
+    <div class="fig"><svg id="hicSvg" role="img" aria-label="시간에 따른 머리 가속도 곡선과 HIC 계산 구간"></svg></div>
+    <div>
+     <div class="hicread"><span>HIC</span><div class="num" id="hicVal">–</div><b id="hicVerdict" class="vd"></b></div>
+     <div class="ctl"><label for="pk">최대 가속도 <output id="pkO" class="num"></output></label><input type="range" id="pk" min="50" max="320" step="0.1" value="181.6"></div>
+     <div class="ctl"><label for="du">펄스 지속 시간 <output id="duO" class="num"></output></label><input type="range" id="du" min="1" max="15" step="0.005" value="3.765"></div>
+     <div class="presets"><button data-p="181.6" data-d="3.765" class="on">자체 시험 등가</button><button data-p="250" data-d="3.765">KS 한계 250G</button><button data-p="181.6" data-d="6">충격 시간 늘리기</button></div>
+    </div>
+   </div>
+   <p style="font-size:14px;margin-top:12px;color:#959aa0">측정 파형이 아니라, 자체 시험값(최대 181.6G, HIC 693.7)과 같은 결과를 내는 반사인(half-sine) 등가 펄스 모델입니다(지속 약 3.8ms, HIC 최대 구간 36ms). 같은 최대 가속도라도 충격이 길게 이어지면 HIC가 커집니다.</p>
+  </div>
+  <div class="prog-shot">
+   <figure><img src="img/t-program.jpg" alt="자체 판정 프로그램 화면" loading="lazy"><figcaption>자체 판정 프로그램 — 충격 파형에서 최대 가속도·HIC 계산</figcaption></figure>
+   <figure><img src="img/t-scope.jpg" alt="오실로스코프 충격 파형" loading="lazy"><figcaption>오실로스코프 IEPE 계측</figcaption></figure>
+  </div>
+  <p class="src" style="color:#8c9197">출처: PNEUCAP 창업팀 자체 낙하시험(2026) · KS G 7004 · CPSC</p>
+ </div>
+</section>
+
+<section class="sec" aria-label="검증 근거">
+ <div class="ev">
+  <div class="evc"><q>1.6m 낙하에서 250G 이하</q><div><b>KS G 7004</b><small>자전거용 안전모 기준</small></div></div>
+  <div class="evc"><q>머리 손상 지수 1,000 이하로 설계</q><div><b>HIC</b><small>설계 기준 · CPSC 참고</small></div></div>
+  <div class="evc"><q>공기가 밸브를 지나 옆 챔버로 이동</q><div><b>특허 출원 2건</b><small>10-2025-0181529 · 0181531</small></div></div>
+  <div class="evc"><q>챔버 배열·유로·초기 압력을 해석으로 먼저 비교</q><div><b>CEL 해석</b><small>유체-구조 연성 해석</small></div></div>
+  <div class="evc"><q>충돌 순간 가속도 파형을 그대로 기록</q><div><b>IEPE 계측</b><small>가속도계 · 오실로스코프</small></div></div>
+ </div>
+</section>
+
+<section class="sec" id="plan">
+ <div class="sh"><h2>앞으로의 계획</h2><p>시제품 검증(TRL 3→5)에서 출발해 2027년 KC 인증·출시, 2028년 양산으로 갑니다.</p></div>
+ <div class="panel">
+  <div class="chead"><h3>기술성숙도(TRL) 로드맵</h3><span>지금 단계는 라임색</span></div>
+  <div class="trl" style="margin-top:16px">
+   <div class="scale" aria-hidden="true"><span>TRL 1</span><span>2</span><span class="now">3</span><span class="now">4</span><span class="now">5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+   <div class="track-r">
+    <div class="tr-row"><div class="seg cur" style="grid-column:3/6"><b>시제품 개발 · 시험</b>'26 · TRL 3→5 <em>· 낙하시험기, 에어챔버 시제품, 자체 시험</em></div></div>
+    <div class="tr-row"><div class="seg" style="grid-column:5/7"><b>KC 인증 · 파일럿 100개</b>'27 상반기 · TRL 5→6</div></div>
+    <div class="tr-row"><div class="seg" style="grid-column:7/9"><b>양산 · B2B 안착</b>'28 → '29 · TRL 7→8 <em>· 수출 · 2차 제품</em></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="rd2">
+  <div class="panel">
+   <div class="chead"><h3>KC 안전확인 일정</h3><span>목표 '27.06 취득</span></div>
+   <ol class="road">
+    <li><span class="num">'26.09</span><i></i><p>공인시험기관 사전 기술상담</p></li>
+    <li><span class="num">'26.10~11</span><i></i><p>자체 사전시험 3회 이상</p></li>
+    <li><span class="num">'26.12</span><i></i><p>구조 확정 판정 — 공기 단독 vs 하이브리드</p></li>
+    <li><span class="num">'27.01~03</span><i></i><p>파일럿 100개 · 공인 예비시험</p></li>
+    <li class="kc"><span class="num">'27.04~06</span><i></i><p>KC 안전확인 시험 · 신고</p></li>
+    <li><span class="num">'27.07~</span><i></i><p>PL 보험 가입 후 판매 개시</p></li>
+   </ol>
+  </div>
+  <div class="panel">
+   <div class="chead"><h3>다음 이정표</h3></div>
+   <div class="next">
+    <div><span class="d">'26.12</span><b>구조 확정</b><span>공기 단독 구조와 하이브리드 구조 중 결정</span></div>
+    <div><span class="d">'26.12</span><b>추가 특허 출원</b><span>Fail-safe 분할 · 압력 인디케이터, 전용실시권 확보</span></div>
+    <div><span class="d">'27 2Q</span><b>선주문 1,500개</b><span>인터뷰·파일럿 체험으로 수요 검증 뒤 사전 예약</span></div>
+    <div><span class="d">'27 하반기</span><b>초도 판매</b><span>양산 금형 · 초도 재고 확보, 펀딩 · 자사몰</span></div>
+    <div><span class="d">'28</span><b>양산 · 운영사 납품</b><span>공유 PM 운영사 · 지자체로 확대</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="compare">
+ <div class="sh"><h2>해외 접이식 헬멧보다 70% 이상 낮은 목표가</h2><p>PNEUCAP 값은 설계 목표치입니다.</p></div>
+ <div class="g2">
+  <div class="panel"><div class="chead"><h3>소비자가</h3><span>단위: 만 원</span></div><div id="priceBars" class="hbars"></div></div>
+  <div class="panel"><div class="chead"><h3>무게</h3><span>단위: g</span></div><div id="weightBars" class="hbars"></div>
+   <div class="chead" style="margin-top:18px"><h3>접었을 때 크기</h3><span>단위: cm</span></div><div id="sizeBars" class="hbars"></div></div>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <table class="stack">
+   <thead><tr><th>항목</th><th class="us">PNEUCAP (목표)</th><th>EPS 일반 헬멧</th><th>Overade</th><th>VENTETE</th></tr></thead>
+   <tbody>
+    <tr><td>소비자가</td><td class="us">49,000원</td><td>150,000~500,000원</td><td>약 195,000원</td><td>약 610,000원</td></tr>
+    <tr><td>접힘 후 사양</td><td class="us">크기 15cm, 두께 3cm 이하, 무게 300g 이하</td><td>접힘 불가, 무게 450g</td><td>하드쉘, 부피 약 1/3 감소</td><td>무게 500g, 크기 34cm</td></tr>
+    <tr><td>전개 시간</td><td class="us">5초 이내</td><td>해당 없음</td><td>동등</td><td>동등</td></tr>
+    <tr><td>안전 인증</td><td class="us">KC 안전확인 '27.6 목표</td><td>KC / KS G 7004</td><td>CE (EN 1078)</td><td>EN 1078 · UKCA</td></tr>
+    <tr><td>위생</td><td class="us">개인 소유 + 내피 교체</td><td>개인 소유</td><td>개인 소유</td><td>개인 소유</td></tr>
+   </tbody>
+  </table>
+  <p class="src">Overade 대비 (1 − 49,000 ÷ 195,000) × 100 = 74.9% 낮음 · 출처: 각사 공식 판매 페이지(2026, PNEUCAP 창업팀 조사) · 표에 없는 값은 그래프에 그리지 않았습니다.</p>
+ </div>
+</section>
+
+<section class="sec" id="why">
+ <div class="sh"><h2>헬멧이 필요한 줄 알지만, 들고 다니기 어렵습니다</h2><p>2021년부터 PM 이용 시 안전모 착용이 의무지만, 부피와 위생 때문에 쓰지 않습니다.</p></div>
+ <div class="mk">
+  <div class="figs3">
+   <div><div class="num">1억 건</div><span>공유 PM 연간 주행 (2025)</span></div>
+   <div><div class="num">75.0%</div><span>응급실 PM 손상환자 헬멧 미착용</span></div>
+   <div><div class="num">80%</div><span>공유 헬멧 1년 내 분실</span></div>
+  </div>
+  <div class="panel">
+   <div class="chead"><h3>PM 사고 건수 — 2023년 정점 이후 감소</h3><span>단위: 건 · 2024년은 추정값</span></div>
+   <div class="fig" style="min-height:260px;margin-top:8px"><svg id="accSvg" role="img" aria-label="개인형 이동장치 사고 건수, 2019년 447건에서 2023년 2,389건으로 정점, 2025년 1,915건"></svg></div>
+  </div>
+ </div>
+ <p class="src">출처: 도로교통공단 TAAS(2023), 행정안전부(2024), 서울시(2023·2025), 질병관리청 응급실손상환자심층조사(2023), 경기신문·뉴스1(2024) · 2024(추정) = 1,915 ÷ (1−0.142) ≈ 2,232</p>
+</section>
+
+<section class="sec" id="ir">
+ <div class="sh"><h2>IR 자료실</h2><p>최신 IR 자료를 넘겨 보거나 PDF로 내려받으세요.</p></div>
+ <div class="lib">
+  <div class="viewer" id="viewer">
+   <div class="vhead"><strong id="vtitle">PNEUCAP IR · 2026.11.24</strong>
+    <div class="vbtns"><button class="ib" id="prev" aria-label="이전 슬라이드">‹</button><span class="count" id="count">1 / 21</span><button class="ib" id="next" aria-label="다음 슬라이드">›</button><button class="ib" id="fs" aria-label="전체 화면">⛶</button></div></div>
+   <div class="track" id="track" tabindex="0" aria-label="슬라이드"></div>
+   <div class="thumbs" id="thumbs"></div>
+  </div>
+  <div class="side">
+   <div><h3 style="font-size:16px;margin-bottom:10px">자료 목록</h3><ul class="docs" id="docs"></ul><p class="empty" id="dstate"></p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="shell">
+ <div class="fcols">
+  <div><div class="fbrand"><b>PNEU</b>CAP</div><div class="slog">FOLD IT. CARRY IT. RIDE SAFE.</div><p style="margin-top:6px">헬멧은 주머니에, 안전은 일상으로</p></div>
+  <div><h4>기술</h4><a href="#tech">에어챔버 구조</a><a href="#tech">접힘 사양</a><a href="#test">낙하시험 결과</a></div>
+  <div><h4>계획</h4><a href="#plan">TRL 로드맵</a><a href="#plan">KC 인증 일정</a><a href="#compare">경쟁 제품 비교</a></div>
+  <div><h4>자료</h4><a href="#ir">IR 자료실</a><a href="#why">시장 배경</a></div>
+ </div>
+ <div class="legal"><span>강원대학교 기계융합공학부 · PNEUCAP 창업팀 · 접힘 사양과 가격은 설계 목표치입니다.</span><span>Copyright © 2026 PNEUCAP. All rights reserved.</span></div>
+</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* meters animate when visible */
+const bars=document.querySelectorAll('.bar i');
+const mo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';mo.unobserve(e.target)}}),{threshold:.4});
+bars.forEach(b=>mo.observe(b));
+
+/* slide viewer */
+const msg=$('#msg'),prog=$('#prog'),docsEl=$('#docs'),dstate=$('#dstate');
+const track=$('#track'),thumbs=$('#thumbs'),count=$('#count'),vtitle=$('#vtitle');
+const IR={id:'ir-20261124',title:'PNEUCAP IR · 2026.11.24',assetId:'9758fbc7cc4cd20e8bee38f0bac443fc',size:3676099,slides:Array.from({length:21},(_,i)=>'slides/s-'+String(i+1).padStart(2,'0')+'.jpg')};
+let cur=0,total=0,activeId=IR.id;
+function show(deck){
+ activeId=deck.id;vtitle.textContent=deck.title;total=deck.slides.length;cur=0;
+ track.innerHTML=deck.slides.map((s,i)=>`<div class="slide"><img src="${esc(s)}" alt="슬라이드 ${i+1}" ${i>1?'loading="lazy"':''}></div>`).join('');
+ thumbs.innerHTML=deck.slides.map((s,i)=>`<button data-i="${i}" aria-label="${i+1}번 슬라이드로"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join('');
+ track.scrollLeft=0;mark();markDocs();
+}
+function go(i){i=Math.max(0,Math.min(total-1,i));track.children[i]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
+function mark(){count.textContent=(cur+1)+' / '+total;thumbs.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===cur);if(i===cur)b.scrollIntoView({block:'nearest',inline:'nearest'})})}
+let st;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;mark()}},60)});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+thumbs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('#viewer').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}});
+$('#fs').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('#viewer').requestFullscreen()}catch(e){}};
+document.addEventListener('fullscreenchange',()=>setTimeout(()=>go(cur),50));
+show(IR);
+
+/* ---------- charts ---------- */
+const cs=getComputedStyle(document.documentElement);
+const col=v=>cs.getPropertyValue(v).trim();
+/* accident line chart */
+{
+ const svg=$('#accSvg');const yrs=[2019,2020,2021,2022,2023,2024,2025],val=[447,897,1735,2386,2389,2232,1915];
+ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const sm=W<520;
+  const m={l:sm?36:48,r:sm?14:24,t:24,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,ym=2800;
+  const x=i=>m.l+iw*i/(yrs.length-1),y=v=>m.t+ih*(1-v/ym);
+  let g='';for(const t of [0,1000,2000]){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end" fill="var(--mute)">${t.toLocaleString()}</text>`}
+  yrs.forEach((yr,i)=>{if(!sm||i%2===0||i===6)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="var(--mute)">${sm?"'"+String(yr).slice(2):yr}</text>`});
+  const pt=(a,b)=>val.slice(a,b+1).map((v,k)=>`${x(a+k)},${y(v)}`).join(' ');
+  g+=`<polyline points="${pt(0,4)}" fill="none" stroke="var(--ink)" stroke-width="3"/><polyline points="${pt(4,6)}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 6"/>`;
+  val.forEach((v,i)=>{const pk=i===4;g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${pk?7:4.5}" fill="${pk?'var(--lime)':'var(--card)'}" stroke="var(--ink)" stroke-width="2.5"/>`;
+   if(pk||i===6||(!sm&&i===0))g+=`<text x="${x(i)}" y="${y(v)-14}" text-anchor="middle" font-weight="700" fill="var(--ink)">${v.toLocaleString()}${pk?' 정점':''}</text>`});
+  svg.innerHTML=g};
+ const ro1=new ResizeObserver(draw);ro1.observe(svg);
+}
+/* horizontal bars */
+{
+ const bars=(el,rows,max,unit)=>{$(el).innerHTML=rows.map(r=>{const a=(r.lo??0)/max*100,b=r.v/max*100;const inside=b>55;
+  return `<div class="hb${r.us?' us':''}"><span class="nm">${r.n}</span><div class="tr"><i style="left:${r.lo?a:0}%;width:${b-(r.lo?a:0)}%"></i><em style="${inside?`right:${100-b}%;color:${r.us?'var(--dark)':'var(--card)'}`:`left:${b}%`}">${r.t}</em></div></div>`}).join('')};
+ bars('#priceBars',[{n:'PNEUCAP (목표)',v:4.9,t:'4.9',us:1},{n:'Overade',v:19.5,t:'약 19.5'},{n:'EPS 일반 헬멧',lo:15,v:50,t:'15~50'},{n:'VENTETE',v:61,t:'약 61'}],65);
+ bars('#weightBars',[{n:'PNEUCAP (목표)',v:300,t:'300 이하',us:1},{n:'EPS 일반 헬멧',v:450,t:'450'},{n:'VENTETE',v:500,t:'500'}],560);
+ bars('#sizeBars',[{n:'PNEUCAP (목표)',v:15,t:'15 · 두께 3 이하',us:1},{n:'VENTETE',v:34,t:'34'}],38);
+}
+/* HIC model */
+{
+ const svg=$('#hicSvg'),pk=$('#pk'),du=$('#du');let res=null;
+ function hic(A,T){const N=300,dt=T/N,c=[0];for(let i=0;i<N;i++){const t=(i+.5)*dt;c.push(c[i]+A*Math.sin(Math.PI*t/T)*dt)}
+  let best=0,bi=0,bj=N;const w=Math.min(N,Math.floor(36/dt));
+  for(let i=0;i<N;i++)for(let j=i+1;j<=Math.min(N,i+w);j++){const d=(j-i)*dt/1000,avg=(c[j]-c[i])/((j-i)*dt),h=d*Math.pow(avg,2.5);if(h>best){best=h;bi=i;bj=j}}
+  return{h:best,t1:bi*dt,t2:bj*dt}}
+ function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!res)return;const A=+pk.value,T=+du.value,sm=W<520;
+  const m={l:sm?38:48,r:14,t:16,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b,xm=Math.max(10,Math.ceil(T*1.3)),ym=330;
+  const x=t=>m.l+iw*t/xm,y=v=>m.t+ih*(1-v/ym);let g='';
+  for(const v of [0,100,200,300])g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff1a"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" fill="#8c9197">${v}G</text>`;
+  const step=xm<=12?2:5;for(let t=0;t<=xm;t+=step){const last=t+step>xm;g+=`<text x="${x(t)}" y="${H-12}" text-anchor="${last?'end':'middle'}" fill="#8c9197">${t}${last?' ms':''}</text>`}
+  g+=`<rect x="${x(res.t1)}" y="${m.t}" width="${x(res.t2)-x(res.t1)}" height="${ih}" fill="#d7f23a14"/>`;
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(250)}" y2="${y(250)}" stroke="#f05656" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-m.r}" y="${y(250)-8}" text-anchor="end" fill="#f58a8a" font-weight="700">KS 한계 250G</text>`;
+  let d=`M${x(0)},${y(0)}`;for(let i=1;i<=120;i++){const t=T*i/120;d+=` L${x(t)},${y(A*Math.sin(Math.PI*t/T))}`}
+  g+=`<path d="${d} L${x(T)},${y(0)} Z" fill="#d7f23a30"/><path d="${d}" fill="none" stroke="#d7f23a" stroke-width="3"/>`;
+  g+=`<line x1="${x(T/2)}" x2="${x(T/2)}" y1="${y(A)}" y2="${y(0)}" stroke="#ffffff55" stroke-dasharray="3 4"/><circle cx="${x(T/2)}" cy="${y(A)}" r="6" fill="#d7f23a"/>`;
+  const lx=x(T/2)+12,anchor=lx>W-120?'end':'start';g+=`<text x="${anchor==='end'?x(T/2)-12:lx}" y="${y(A)-6}" text-anchor="${anchor}" fill="#fff" font-weight="700">${A.toFixed(1)}G</text>`;
+  svg.innerHTML=g}
+ function update(){const A=+pk.value,T=+du.value;res=hic(A,T);$('#pkO').textContent=A.toFixed(1)+'G';$('#duO').textContent=T.toFixed(1)+'ms';
+  $('#hicVal').textContent=res.h.toFixed(1);const ok=res.h<=1000&&A<=250,v=$('#hicVerdict');
+  v.textContent=ok?'HIC 1,000 · 250G 기준 모두 통과':(A>250?'최대 가속도 250G 초과':'HIC 1,000 초과');v.className='vd'+(ok?'':' bad');draw()}
+ let raf;const sched=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(update)};
+ pk.addEventListener('input',()=>{document.querySelectorAll('.presets button').forEach(b=>b.classList.remove('on'));sched()});
+ du.addEventListener('input',()=>{document.querySelectorAll('.presets button').forEach(b=>b.classList.remove('on'));sched()});
+ $('.presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pk.value=b.dataset.p;du.value=b.dataset.d;document.querySelectorAll('.presets button').forEach(x=>x.classList.toggle('on',x===b));update()});
+ const ro2=new ResizeObserver(draw);ro2.observe(svg);update();
+}
+
+/* pdf rendering (pdf.js loaded on demand) */
+let pdfReady;
+function loadPdf(){
+ if(pdfReady)return pdfReady;
+ const add=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+ pdfReady=add(B+'pdf.min.js').then(()=>add(B+'pdf.worker.min.js')).then(()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=B+'pdf.worker.min.js';return window.pdfjsLib});
+ return pdfReady;
+}
+const cache=new Map();
+async function renderPdf(src,onp){
+ if(cache.has(src))return cache.get(src);
+ const lib=await loadPdf();
+ const data=src instanceof ArrayBuffer?{data:src}:{url:src};
+ const pdf=await lib.getDocument(data).promise;const out=[];
+ for(let p=1;p<=pdf.numPages;p++){
+  const pg=await pdf.getPage(p);const v0=pg.getViewport({scale:1});const v=pg.getViewport({scale:Math.min(2,1400/v0.width)});
+  const c=document.createElement('canvas');c.width=v.width;c.height=v.height;
+  await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));out.push(URL.createObjectURL(b));onp&&onp(p,pdf.numPages);
+ }
+ if(typeof src==='string')cache.set(src,out);return out;
+}
+
+/* library: uploads + shared list */
+const say=(t,k)=>{msg.textContent=t;msg.className='msg'+(k?' '+k:'')};
+const setProg=v=>{prog.style.display=v==null?'none':'block';prog.firstElementChild.style.width=(v||0)+'%'};
+let db=null,assets=null,canEdit=false,rows=[];
+function fmt(n){return n>1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round(n/1024))+'KB'}
+function renderDocs(){
+ const all=[{id:IR.id,title:IR.title,cat:'IR',pages:21,builtin:true,assetId:IR.assetId,size:IR.size},...rows];
+ docsEl.innerHTML=all.map(d=>{
+  const date=d.createdAt?new Date(d.createdAt).toLocaleDateString('ko-KR'):'기본 자료';
+  const meta=[date,d.pages?d.pages+'쪽':'',d.size?fmt(d.size):''].filter(Boolean).join(' · ');
+  const open=d.assetId?`<a href="files/PNEUCAP_IR_20261124.pdf" download>PDF</a>`:'';
+  const del=!d.builtin&&canEdit?`<button data-del="${esc(d.id)}" aria-label="${esc(d.title)} 삭제">삭제</button>`:'';
+  return `<li class="doc${d.id===activeId?' on':''}" data-id="${esc(d.id)}"><button class="open" data-open="${esc(d.id)}"><b><span class="badge">${esc(d.cat||'기타')}</span>${esc(d.title)}</b><small>${esc(meta)}</small></button><div class="acts">${open}${del}</div></li>`}).join('');
+}
+function markDocs(){docsEl.querySelectorAll('.doc').forEach(li=>li.classList.toggle('on',li.dataset.id===activeId))}
+docsEl.addEventListener('click',async e=>{
+ const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
+ if(o){const id=o.dataset.open;if(id===IR.id){show(IR);return}
+  const r=rows.find(x=>x.id===id);if(!r)return;
+  say('자료를 여는 중…');setProg(0);
+  try{const sl=await renderPdf('/_blob/'+r.assetId,(p,n)=>setProg(p/n*100));show({id:r.id,title:r.title,slides:sl});say('');setProg(null);$('#viewer').scrollIntoView({behavior:'smooth',block:'start'})}
+  catch(err){setProg(null);say('이 자료를 열지 못했습니다. 원본 링크로 열어 보세요.','err')}}
+ if(d){const r=rows.find(x=>x.id===d.dataset.del);if(!r)return;
+  if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='정말 삭제';setTimeout(()=>{d.dataset.sure='';d.textContent='삭제'},4000);return}
+  try{await db.collection('docs').doc(r.id).delete();if(assets&&r.assetId){try{await assets.delete(r.assetId)}catch(_){}}if(activeId===r.id)show(IR);say('삭제했습니다.','ok')}catch(err){say('삭제하지 못했습니다.','err')}}
+});
+renderDocs();dstate.textContent='공유 목록을 불러오는 중…';
+
+dstate.textContent='';
+
+}
+</script>
+<script>
+{
+for(const b of document.querySelectorAll('.tc .plus')){b.addEventListener('click',()=>{const c=b.closest('.tc'),o=!c.classList.contains('open');c.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',(o?'닫기: ':'')+b.getAttribute('aria-label').replace(/^닫기: /,''))})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.tc.open').forEach(c=>{c.classList.remove('open');c.querySelector('.plus').setAttribute('aria-expanded','false')})});
+}
+</script>
+</body>
+</html>
