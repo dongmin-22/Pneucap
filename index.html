@@ -8,10 +8,10 @@
 <meta property="og:description" content="에어챔버 접이식 헬멧 · 자체 낙하시험 최대 181.6G, HIC 693.7">
 <meta property="og:image" content="thumb.jpg">
 <style>
-@font-face{font-family:Paperlogy;src:url(fonts/paperlogy-400.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:Paperlogy;src:url(fonts/paperlogy-500.woff) format("woff");font-weight:500;font-display:swap}
-@font-face{font-family:Paperlogy;src:url(fonts/paperlogy-700.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:Paperlogy;src:url(fonts/paperlogy-800.woff) format("woff");font-weight:800;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(paperlogy-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(paperlogy-500.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(paperlogy-700.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(paperlogy-800.woff) format("woff");font-weight:800;font-display:swap}
 /* VOICE: VENTETE식 절제된 제품 브랜드 톤 — 짧은 주장 하나, 그 아래 근거 데이터.
    IDEA: 회색 바닥 위에 떠 있는 둥근 카드들 = 공기로 부푼 챔버. 카드를 누르면(+) 근거가 펼쳐진다.
    PICTURE: 사진 대신 데이터 — 공기 이동 단면, 접힘 애니메이션, 충격 펄스·HIC 그래프, 로드맵 트랙.
@@ -55,7 +55,7 @@ p{margin:0}
 .top .pill{min-height:40px;padding:0 18px;font-size:14px}
 /* hero */
 .hero{position:relative;border-radius:32px;overflow:hidden;background:var(--dark);color:#fff;min-height:min(78vh,720px);display:flex;align-items:flex-end;isolation:isolate}
-.hero .bg{position:absolute;inset:-4%;background:url(img/hero-bg.jpg) center/cover;opacity:.7;animation:drift 24s ease-in-out infinite alternate;z-index:-2}
+.hero .bg{position:absolute;inset:-4%;background:url(hero-bg.jpg) center/cover;opacity:.7;animation:drift 24s ease-in-out infinite alternate;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0f172000 25%,#0f1720e6 92%);z-index:-1}
 @keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
 .hero .in{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;padding:clamp(22px,4vw,56px)}
@@ -340,7 +340,7 @@ footer .shell{padding-top:48px;padding-bottom:40px}
     <div class="ks"><div><b>충격흡수성</b><span>1.6m 낙하 · 250G 이하</span></div><div><b>외관 검사</b><span>라이너 분리 · 쉘 균열</span></div><div><b>시야 확보성</b><span>좌우 각 105°</span></div></div>
    </div>
    <div class="rig">
-    <img src="img/t-tower.jpg" alt="자체 제작 낙하시험기" loading="lazy">
+    <img src="t-tower.jpg" alt="자체 제작 낙하시험기" loading="lazy">
     <ol class="parts"><li><div>프레임<small>시험기 전체 구조 지지</small></div></li><li><div>윈치<small>낙하부 승강</small></div></li><li><div>가이드 샤프트<small>일정한 낙하 경로 유도</small></div></li><li><div>계측 시스템<small>오실로스코프 · IEPE</small></div></li><li><div>캐리지<small>헤드폼 지지 및 낙하</small></div></li><li><div>헤드폼<small>헬멧 · 가속도 센서 장착</small></div></li><li><div>앤빌<small>낙하 목표 지점</small></div></li></ol>
    </div>
   </div>
@@ -358,8 +358,8 @@ footer .shell{padding-top:48px;padding-bottom:40px}
    <p style="font-size:14px;margin-top:12px;color:#959aa0">측정 파형이 아니라, 자체 시험값(최대 181.6G, HIC 693.7)과 같은 결과를 내는 반사인(half-sine) 등가 펄스 모델입니다(지속 약 3.8ms, HIC 최대 구간 36ms). 같은 최대 가속도라도 충격이 길게 이어지면 HIC가 커집니다.</p>
   </div>
   <div class="prog-shot">
-   <figure><img src="img/t-program.jpg" alt="자체 판정 프로그램 화면" loading="lazy"><figcaption>자체 판정 프로그램 — 충격 파형에서 최대 가속도·HIC 계산</figcaption></figure>
-   <figure><img src="img/t-scope.jpg" alt="오실로스코프 충격 파형" loading="lazy"><figcaption>오실로스코프 IEPE 계측</figcaption></figure>
+   <figure><img src="t-program.jpg" alt="자체 판정 프로그램 화면" loading="lazy"><figcaption>자체 판정 프로그램 — 충격 파형에서 최대 가속도·HIC 계산</figcaption></figure>
+   <figure><img src="t-scope.jpg" alt="오실로스코프 충격 파형" loading="lazy"><figcaption>오실로스코프 IEPE 계측</figcaption></figure>
   </div>
   <p class="src" style="color:#8c9197">출처: PNEUCAP 창업팀 자체 낙하시험(2026) · KS G 7004 · CPSC</p>
  </div>
@@ -488,7 +488,7 @@ bars.forEach(b=>mo.observe(b));
 /* slide viewer */
 const msg=$('#msg'),prog=$('#prog'),docsEl=$('#docs'),dstate=$('#dstate');
 const track=$('#track'),thumbs=$('#thumbs'),count=$('#count'),vtitle=$('#vtitle');
-const IR={id:'ir-20261124',title:'PNEUCAP IR · 2026.11.24',assetId:'9758fbc7cc4cd20e8bee38f0bac443fc',size:3676099,slides:Array.from({length:21},(_,i)=>'slides/s-'+String(i+1).padStart(2,'0')+'.jpg')};
+const IR={id:'ir-20261124',title:'PNEUCAP IR · 2026.11.24',assetId:'9758fbc7cc4cd20e8bee38f0bac443fc',size:3676099,slides:Array.from({length:21},(_,i)=>'s-'+String(i+1).padStart(2,'0')+'.jpg')};
 let cur=0,total=0,activeId=IR.id;
 function show(deck){
  activeId=deck.id;vtitle.textContent=deck.title;total=deck.slides.length;cur=0;
@@ -595,7 +595,7 @@ function renderDocs(){
  docsEl.innerHTML=all.map(d=>{
   const date=d.createdAt?new Date(d.createdAt).toLocaleDateString('ko-KR'):'기본 자료';
   const meta=[date,d.pages?d.pages+'쪽':'',d.size?fmt(d.size):''].filter(Boolean).join(' · ');
-  const open=d.assetId?`<a href="files/PNEUCAP_IR_20261124.pdf" download>PDF</a>`:'';
+  const open=d.assetId?`<a href="PNEUCAP_IR_20261124.pdf" download>PDF</a>`:'';
   const del=!d.builtin&&canEdit?`<button data-del="${esc(d.id)}" aria-label="${esc(d.title)} 삭제">삭제</button>`:'';
   return `<li class="doc${d.id===activeId?' on':''}" data-id="${esc(d.id)}"><button class="open" data-open="${esc(d.id)}"><b><span class="badge">${esc(d.cat||'기타')}</span>${esc(d.title)}</b><small>${esc(meta)}</small></button><div class="acts">${open}${del}</div></li>`}).join('');
 }
